@@ -1,0 +1,12 @@
+{
+  "servers": [
+    {
+      "id": "observability",
+      "label": "Demo Observability MCP",
+      "transport": "stdio",
+      "command": "node",
+      "args": ["mcp-servers/demo-observability.js"],
+      "enabled": true
+    }
+  ]
+}

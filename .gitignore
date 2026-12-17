@@ -1,0 +1,8 @@
+node_modules/
+data/*.db
+data/*.db-*
+.runtime/
+.env
+*.log
+.DS_Store
+coverage/

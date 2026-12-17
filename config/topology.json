@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "id": "edge-gateway",
+      "name": "Edge Gateway",
+      "domain": "traffic",
+      "tier": 1,
+      "owner": "platform",
+      "description": "Public API entry, auth, routing and rate limiting",
+      "slo_ms": 250,
+      "x": 70,
+      "y": 190
+    },
+    {
+      "id": "checkout-api",
+      "name": "Checkout API",
+      "domain": "commerce",
+      "tier": 1,
+      "owner": "checkout",
+      "description": "Cart validation and checkout orchestration",
+      "slo_ms": 800,
+      "x": 260,
+      "y": 105
+    },
+    {
+      "id": "order-service",
+      "name": "Order Service",
+      "domain": "commerce",
+      "tier": 1,
+      "owner": "orders",
+      "description": "Order lifecycle and state machine",
+      "slo_ms": 600,
+      "x": 470,
+      "y": 85
+    },
+    {
+      "id": "inventory-service",
+      "name": "Inventory Service",
+      "domain": "commerce",
+      "tier": 2,
+      "owner": "supply",
+      "description": "Stock reservation and availability checks",
+      "slo_ms": 400,
+      "x": 690,
+      "y": 55
+    },
+    {
+      "id": "payment-service",
+      "name": "Payment Service",
+      "domain": "payments",
+      "tier": 1,
+      "owner": "payments",
+      "description": "Payment authorization and provider adapter",
+      "slo_ms": 900,
+      "x": 690,
+      "y": 195
+    },
+    {
+      "id": "cache-redis",
+      "name": "Redis Cache",
+      "domain": "platform",
+      "tier": 1,
+      "owner": "platform",
+      "description": "Shared hot cache and feature cache",
+      "slo_ms": 20,
+      "x": 260,
+      "y": 320
+    },
+    {
+      "id": "mysql-orders",
+      "name": "MySQL Orders",
+      "domain": "storage",
+      "tier": 1,
+      "owner": "data-platform",
+      "description": "Primary order database",
+      "slo_ms": 120,
+      "x": 470,
+      "y": 305
+    },
+    {
+      "id": "kafka-orders",
+      "name": "Kafka Orders",
+      "domain": "messaging",
+      "tier": 1,
+      "owner": "data-platform",
+      "description": "Order event bus",
+      "slo_ms": 100,
+      "x": 690,
+      "y": 335
+    },
+    {
+      "id": "notification-worker",
+      "name": "Notification Worker",
+      "domain": "messaging",
+      "tier": 2,
+      "owner": "growth",
+      "description": "Async notification fan-out consumer",
+      "slo_ms": 500,
+      "x": 870,
+      "y": 285
+    }
+  ],
+  "edges": [
+    { "source": "edge-gateway", "target": "checkout-api", "type": "http" },
+    { "source": "checkout-api", "target": "order-service", "type": "http" },
+    { "source": "checkout-api", "target": "payment-service", "type": "http" },
+    { "source": "checkout-api", "target": "cache-redis", "type": "cache" },
+    { "source": "order-service", "target": "inventory-service", "type": "grpc" },
+    { "source": "order-service", "target": "mysql-orders", "type": "sql" },
+    { "source": "order-service", "target": "kafka-orders", "type": "produce" },
+    { "source": "payment-service", "target": "mysql-orders", "type": "sql" },
+    { "source": "inventory-service", "target": "cache-redis", "type": "cache" },
+    { "source": "kafka-orders", "target": "notification-worker", "type": "consume" }
+  ]
+}
