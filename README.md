@@ -4,6 +4,18 @@
 
 OncallArena 面向模型 / Agent 应用岗位最关心的几件事：**高频事件治理、工具调用、上下文融合、两阶段推理、可靠性、可观测性和评测闭环**。它不依赖云服务，克隆后一个命令即可运行；内置真实 stdio MCP Server、6 类故障场景和接近 Apple 风格的工作台。
 
+## 界面预览
+
+![OncallArena 运行概览：从 50 条告警到一条可验证根因](docs/screenshots/overview.png)
+
+| 事件详情 · 调查计划与假设收敛 | 事件详情 · 报告护栏与根因判断 |
+| --- | --- |
+| ![调查计划](docs/screenshots/incident-plan.png) | ![报告护栏与根因判断](docs/screenshots/incident-report.png) |
+
+![评测与数据：离线回归实验、工具表现与分类表现](docs/screenshots/evaluation.png)
+
+> 截图由本地 `npm start` 实际运行生成，回归实验在隔离数据库中执行，不写入当前工作台数据。
+
 ## 为什么值得看
 
 - **不是一个“调一次大模型写总结”的 Demo**：完整实现了告警网关、策略路由、异步队列、MCP 工具会话、证据落库、两阶段分析、评测与数据集回流。
@@ -287,7 +299,7 @@ oncall-arena/
 ├── tests/                     # node:test 自动化测试
 ├── scripts/demo.js            # 一键确定性演示
 ├── scripts/benchmark.js       # core-5 离线回归实验 CLI
-└── docs/                      # 架构、Provider 协议与 Agent 设计参考
+└── docs/                      # 架构、Provider 协议、Agent 设计参考与界面截图
 ```
 
 ## 设计与安全边界
